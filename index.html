@@ -1,0 +1,1236 @@
+<!doctype html>
+<!--
+  CareBridge — single-file app. Save this file anywhere (Desktop is fine) and double-click it.
+  It opens in your browser; use Chrome or Edge for dictation. It needs an internet connection the
+  first time it loads (React and Babel come from cdnjs, then your browser caches them).
+  For a real http://localhost address, see the note shown on the dictation card.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="data:image/png;base64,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iguWiZinGhFebUsYERd978X3Tj595D1bDbafT7L864duv2vfrihO9dIsPSK043T/xOh3Hru/XPDjLEcEmzrKcnrimddtkm3ZBDP0XsvnrLuZ6zW/Fo+/hOjyXzlR4LonJmd+9eYfCp5r/xNH6788dEfBcw0RMweee/1YdWHXBDOfODezSqDd62S1A4FsCMbDxYIto158/I5KqT8um2q01rfuO1eQnsA7cuLMz19/x3cd2y0AAHGafeWeW+67YXcUp7hcjQcROkm2szb0nccOfe+5w+fmmqHvGmKtkYh/+MKRKE4P3bTbrnprzO67DroG13eHdaczLfy1JO67kOAV3+s7hllpDfNR/NTLx4hYOwhKddL0a/ffvmesZk+Ljb/2j4+8/P5HbBc7R388PRslibPydFVQqt5cnF1HzLVy0dZiYelhRDRaKTpas2KlQCPUm1G6roLGFQHIEJcC762PP/2fl456jgawKzS0kvSLd970yK37o1XTeogQp1mtHP7DY/d///kjJydnwsAjYkTlKP2LN9459tFZV+vJ+aZtAlnpOxGz5zrvf3L+X59+yTBd3mT/3tGguqA6WiOCsleDu5DYnIFNHXT/9PJPauG5ON1Pq4WjfEefnKxPN6PAdVTP9XngwJ520r2pECDLzTUjw0NhECWpBnA01pvtc7PNveO1JFt+KIIhrrfaCycWAEZKIS+X8DDEw8Ww4LtpliOCRmy041acVkI/v8yRHc6VsD2h73746fSPXnwTEWyzGAJESfrIrfse+9xNa0kK29i14Hvf/sJ9P3rx92+fPtd1oUA5gB9PzbJiR+u1fJ9GO663osvNstor1LubbbFltTzFkvVy9YxGNz2IvuuwUlluuq5PbvrtliGqFIJdI0Nvf3zO8VylVGbMicmZG3aOLpsytmmRxYFAzI7Gaq+MemG0T1QKvEohmEyaiAoR4zSfb3eqpUJucnU5dsjZcHoKvnt6eu7J5w8bYkcjMyNCFKf33nDdX9xza5Kt9eezd6GD+PgjB5965djrH562DLFSnutYZ3wti7ZGcLR7ucv7UoAuWqE2IjfWS8OAdX0uKInbCRv7J0bf+ujTbkoa8eTkTLpcxq/bg5akzU6ssRvDB65TCQNDfPEJJ+bAdUfK4bnZhs3ctpLk09nG/onRyy1obKQTTcyB50zONb/33OE0M24fPXft3fVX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">
+<title>CareBridge — Consultation Assistant</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#152420; --ink-soft:#4b5d57; --ink-faint:#7c8a84;
+  --paper:#ffffff; --bg:#eef1ef; --line:#d9ded9; --hair:#f0f3f0;
+  --green:#2f6f62; --green-soft:#cfe0d8; --amber:#b8863b; --olive:#8a9740; --danger:#a8443a;
+  --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --warn-ink:#7a5b23;
+  --flag-bg:#f6e4e1; --bar-bg:#e7ebe7; --topbar:#152420; --topbar-ink:#f5f3ec; --topbar-sub:#9fb3ac; --topbar-line:#3a4b45;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6ece9; --ink-soft:#a9b8b2; --ink-faint:#7f8f89;
+    --paper:#18201e; --bg:#111815; --line:#2b3733; --hair:#222c29;
+    --green:#5fa393; --green-soft:#24423b; --amber:#cfa05a; --olive:#a3b055; --danger:#d1776a;
+    --warn-bg:#2a2317; --warn-line:#4a3c22; --warn-ink:#d9bd85;
+    --flag-bg:#3a2320; --bar-bg:#242e2b; --topbar:#0c1211; --topbar-ink:#e6ece9; --topbar-sub:#7f8f89; --topbar-line:#2b3733;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6ece9; --ink-soft:#a9b8b2; --ink-faint:#7f8f89;
+  --paper:#18201e; --bg:#111815; --line:#2b3733; --hair:#222c29;
+  --green:#5fa393; --green-soft:#24423b; --amber:#cfa05a; --olive:#a3b055; --danger:#d1776a;
+  --warn-bg:#2a2317; --warn-line:#4a3c22; --warn-ink:#d9bd85;
+  --flag-bg:#3a2320; --bar-bg:#242e2b; --topbar:#0c1211; --topbar-ink:#e6ece9; --topbar-sub:#7f8f89; --topbar-line:#2b3733;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit;color:var(--ink)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--hair);padding:1px 4px;border-radius:3px}
+.shell{max-width:1000px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--topbar);border-bottom:1px solid var(--topbar-line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:40px;height:40px;border-radius:9px;display:block;flex-shrink:0;background:#d2d7dd}
+.brand-name{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:var(--topbar-ink);line-height:1.1}
+.brand-sub{font-size:11px;color:var(--topbar-sub)}
+.nav-btn{font-size:13px;padding:7px 12px;border-radius:6px;background:transparent;color:var(--topbar-sub);border:1px solid var(--topbar-line);display:inline-flex;align-items:center;gap:6px}
+.nav-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.work{display:flex;gap:40px;padding:32px 0;align-items:flex-start}
+.rail{width:170px;flex-shrink:0;position:sticky;top:24px}
+.main{flex:1;min-width:0}
+.step-row{display:flex;align-items:flex-start}
+.step-marks{display:flex;flex-direction:column;align-items:center;margin-right:10px}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1.5px solid var(--line);flex-shrink:0}
+.step-dot.active{background:var(--green);border-color:var(--green)}
+.step-dot.done{background:var(--green-soft);border-color:var(--green)}
+.step-line{width:1.5px;height:32px;background:var(--line)}
+.step-label{padding-top:5px;font-size:12.5px;color:var(--ink-faint)}
+.step-label.active{color:var(--ink);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.card-head{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.lede{font-size:13px;color:var(--ink-soft);margin:6px 0 18px;max-width:68ch}
+label.field{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:3px}
+.input{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;background:var(--paper);outline:none}
+.input:focus,button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.input.mini{padding:6px 8px;font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1fr;gap:8px}
+textarea.transcript{width:100%;min-height:230px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.6;border:1px solid var(--line);border-radius:6px;padding:12px;outline:none;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:9px 16px;border-radius:6px;border:none}
+.btn-primary{background:var(--green);color:#fff;font-weight:600}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{background:var(--paper);color:var(--green);border:1px solid var(--green)}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+.btn-rec{background:var(--danger);color:#fff;font-weight:600}
+.btn-link{background:none;border:none;color:var(--green);font-size:12px;padding:4px 0;display:inline-flex;align-items:center;gap:4px}
+.row-end{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px}
+.item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--hair)}
+.item:first-of-type{border-top:none}
+.item input[type=checkbox]{margin-top:7px;width:15px;height:15px;accent-color:var(--green);flex-shrink:0}
+.item-body{flex:1;min-width:0}
+.evidence{font-size:11.5px;color:var(--ink-faint);margin-top:3px;font-style:italic}
+.reason{font-size:11.5px;color:var(--ink-faint);margin-top:2px}
+.meter{height:5px;background:var(--bar-bg);border-radius:3px;overflow:hidden}
+.meter>span{display:block;height:5px;background:var(--green)}
+.confidence{font-size:11.5px;color:var(--green);font-weight:600;white-space:nowrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--bar-bg);color:var(--ink-soft)}
+.pill.flag{background:var(--flag-bg);color:var(--danger)}
+.choice{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:8px;color:var(--ink)}
+.choice:hover{border-color:var(--green)}
+.hint{font-size:12px;color:var(--ink-faint)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--warn-ink);margin-bottom:14px}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:36px}
+.note-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px;gap:16px}
+.note-block{margin-bottom:18px}
+.note-title{font-size:11px;color:var(--ink-faint);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.note ol,.note ul{margin:0;padding-left:20px;font-size:13px}
+.note li{margin-bottom:3px}
+.tablewrap{overflow-x:auto}
+.note table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.note th{text-align:left;color:var(--ink-faint);font-weight:500;padding:4px 6px 4px 0;font-size:11.5px}
+.note td{padding:6px 6px 6px 0;border-top:1px solid var(--hair);vertical-align:top}
+.sign-area{margin-top:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sign-box{text-align:center;min-width:230px}
+.sign-line{border-bottom:1px solid var(--ink);height:46px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.sign-name{font-family:"Source Serif 4",Georgia,serif;font-size:17px;font-style:italic}
+.sign-cap{font-size:10.5px;color:var(--ink-faint);margin-top:4px}
+pre.raw{font-size:11.5px;white-space:pre-wrap;color:var(--ink-soft);margin-top:8px}
+@media print{.no-print{display:none!important}body{background:#fff}.work{padding:0}.note{border:none;padding:0}.shell{max-width:none;padding:0}}
+@media (max-width:760px){
+  .work{flex-direction:column;gap:20px}
+  .rail{width:100%;position:static;display:flex;overflow-x:auto}
+  .step-line{display:none}
+  .step-row{flex-direction:column;align-items:center;margin-right:14px}
+  .step-marks{margin-right:0}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .note{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useMemo,useCallback,useRef} = React;
+
+/* ===================== ICONS ===================== */
+const Svg = ({d,size=15,color="currentColor",fill="none"}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth="2"
+       strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}} aria-hidden="true">
+    {d.map((p,i)=> typeof p === "string"
+      ? <path key={i} d={p}/>
+      : p.c ? <circle key={i} cx={p.c[0]} cy={p.c[1]} r={p.c[2]}/>
+      : <line key={i} x1={p.l[0]} y1={p.l[1]} x2={p.l[2]} y2={p.l[3]}/>)}
+  </svg>
+);
+const IcStetho=p=><Svg {...p} d={["M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3","M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4",{c:[20,10,2]}]}/>;
+const IcMic=p=><Svg {...p} d={["M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z","M19 10v2a7 7 0 0 1-14 0v-2",{l:[12,19,12,22]}]}/>;
+const IcList=p=><Svg {...p} d={["m3 17 2 2 4-4","m3 7 2 2 4-4",{l:[13,6,21,6]},{l:[13,12,21,12]},{l:[13,18,21,18]}]}/>;
+const IcClip=p=><Svg {...p} d={["M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2","M9 2h6v4H9z","m9 14 2 2 4-4"]}/>;
+const IcSign=p=><Svg {...p} d={["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z","M14 2v5h5","M10 18s1-3 2-3 1.5 2 2.5 2 1.5-1 1.5-1"]}/>;
+const IcHistory=p=><Svg {...p} d={["M3 3v5h5","M3.05 13A9 9 0 1 0 6 5.3L3 8","M12 7v5l4 2"]}/>;
+const IcPill=p=><Svg {...p} d={["m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z",{l:[8.5,8.5,15.5,15.5]}]}/>;
+const IcFlask=p=><Svg {...p} d={["M10 2v7.3L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.3V2",{l:[9,2,15,2]},{l:[7.5,14,16.5,14]}]}/>;
+const IcDumb=p=><Svg {...p} d={["m6.5 6.5 11 11","m21 21-1-1","m3 3 1 1","m18 22 4-4","m2 6 4-4","m3 10 7-7","m14 21 7-7"]}/>;
+const IcSalad=p=><Svg {...p} d={["M7 21h10","M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z","M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7"]}/>;
+const IcRight=p=><Svg {...p} d={["m9 18 6-6-6-6"]}/>;
+const IcLeft=p=><Svg {...p} d={["m15 18-6-6 6-6"]}/>;
+const IcPlus=p=><Svg {...p} d={[{l:[12,5,12,19]},{l:[5,12,19,12]}]}/>;
+const IcTrash=p=><Svg {...p} d={["M3 6h18","M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"]}/>;
+const IcSquare=p=><Svg {...p} d={["M5 5h14v14H5z"]} fill="currentColor"/>;
+const IcPrint=p=><Svg {...p} d={["M6 9V2h12v7","M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2","M6 14h12v8H6z"]}/>;
+const IcBan=p=><Svg {...p} d={[{c:[12,12,10]},{l:[4.9,4.9,19.1,19.1]}]}/>;
+const IcAlert=p=><Svg {...p} d={["m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z",{l:[12,9,12,13]},{l:[12,17,12.01,17]}]}/>;
+const IcTrend=p=><Svg {...p} d={["m22 7-8.5 8.5-5-5L2 17"]}/>;
+const IcFile=p=><Svg {...p} d={["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z","M14 2v5h5"]}/>;
+const IcUpload=p=><Svg {...p} d={["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",{l:[17,8,12,3]},{l:[12,3,7,8]},{l:[12,3,12,15]}]}/>;
+const IcFilePlus=p=><Svg {...p} d={["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z","M14 2v5h5",{l:[12,11,12,17]},{l:[9,14,15,14]}]}/>;
+
+/* ===================== DATABASE 1 ===================== */
+const SYMPTOM_LEXICON = [
+  {id:"fever",label:"Fever",keys:["fever","temperature is high","running a temperature","burning up"]},
+  {id:"high_fever",label:"High fever",keys:["high fever","very high temperature","103 degrees","104 degrees"],weight:1.3},
+  {id:"cough",label:"Cough",keys:["cough","coughing","dry cough","wet cough"]},
+  {id:"sore_throat",label:"Sore throat",keys:["sore throat","throat pain","throat hurts","painful to swallow"]},
+  {id:"runny_nose",label:"Runny nose",keys:["runny nose","nose is running","nasal discharge"]},
+  {id:"sneezing",label:"Sneezing",keys:["sneezing","sneeze a lot","keep sneezing"]},
+  {id:"nasal_congestion",label:"Nasal congestion",keys:["blocked nose","stuffy nose","nasal congestion","cannot breathe through nose"]},
+  {id:"body_ache",label:"Body ache",keys:["body ache","body pain","muscle ache","aching all over","aches everywhere"]},
+  {id:"chills",label:"Chills",keys:["chills","shivering","cold shivers"]},
+  {id:"fatigue",label:"Fatigue",keys:["fatigue","very tired","no energy","exhausted","worn out"]},
+  {id:"headache",label:"Headache",keys:["headache","head pain","head hurts","head is aching"]},
+  {id:"nausea",label:"Nausea",keys:["nausea","nauseous","feel like vomiting","queasy"]},
+  {id:"vomiting",label:"Vomiting",keys:["vomiting","throwing up","threw up","vomited"]},
+  {id:"diarrhea",label:"Diarrhea",keys:["diarrhea","loose motion","loose motions","loose stools"]},
+  {id:"stomach_pain",label:"Stomach pain",keys:["stomach pain","abdominal pain","belly ache","stomach hurts","cramping in stomach"]},
+  {id:"light_sensitivity",label:"Light sensitivity",keys:["light sensitivity","bright light bothers","photophobia","cannot stand bright light"]},
+  {id:"throbbing_pain",label:"Throbbing pain",keys:["throbbing","pulsing pain","pounding pain"]},
+  {id:"one_sided_pain",label:"One-sided head pain",keys:["one side of my head","left side of my head","right side of my head"]},
+  {id:"dizziness",label:"Dizziness",keys:["dizzy","dizziness","lightheaded","room is spinning"]},
+  {id:"chest_discomfort",label:"Chest discomfort",keys:["chest discomfort","chest tightness","chest pain","pressure in my chest"],weight:1.4},
+  {id:"blurred_vision",label:"Blurred vision",keys:["blurred vision","blurry vision","vision is blurry","cannot see clearly"]},
+  {id:"frequent_urination",label:"Frequent urination",keys:["frequent urination","urinating a lot","peeing often","going to the bathroom constantly"]},
+  {id:"excessive_thirst",label:"Excessive thirst",keys:["excessive thirst","very thirsty","always thirsty","drinking a lot of water"]},
+  {id:"weight_loss",label:"Unexplained weight loss",keys:["losing weight","lost weight","weight loss"]},
+  {id:"burning_urination",label:"Burning urination",keys:["burning when i urinate","burning sensation while urinating","burning urination","pain while urinating","stinging when i pee"]},
+  {id:"pelvic_pain",label:"Pelvic pain",keys:["pelvic pain","lower abdomen pain","pain in my lower belly"]},
+  {id:"shortness_of_breath",label:"Shortness of breath",keys:["shortness of breath","breathless","hard to breathe","cannot catch my breath"],weight:1.4},
+  {id:"wheezing",label:"Wheezing",keys:["wheezing","whistling sound when i breathe","wheeze"]},
+  {id:"heartburn",label:"Heartburn",keys:["heartburn","burning in my chest after eating","burning after meals"]},
+  {id:"regurgitation",label:"Regurgitation",keys:["regurgitation","acid coming up","sour taste in my mouth","food comes back up"]},
+  {id:"itchy_eyes",label:"Itchy eyes",keys:["itchy eyes","eyes are itchy","watery eyes"]},
+  {id:"restlessness",label:"Restlessness",keys:["restless","on edge","cannot sit still","keyed up"]},
+  {id:"rapid_heartbeat",label:"Rapid heartbeat",keys:["heart racing","rapid heartbeat","palpitations","heart pounding"]},
+  {id:"trouble_sleeping",label:"Trouble sleeping",keys:["cannot sleep","trouble sleeping","insomnia","not sleeping well","waking up at night"]},
+  {id:"excessive_worry",label:"Excessive worry",keys:["worried all the time","excessive worry","constantly anxious","cannot stop worrying"]},
+  {id:"back_pain",label:"Back pain",keys:["back pain","backache","my back hurts","pain in my lower back"]},
+  {id:"muscle_stiffness",label:"Muscle stiffness",keys:["stiffness","stiff muscles","hard to move","stiff in the morning"]},
+  {id:"joint_pain",label:"Joint pain",keys:["joint pain","knees hurt","joints ache"]},
+  {id:"rash",label:"Skin rash",keys:["rash","red patches","skin is breaking out"]},
+  {id:"swelling",label:"Swelling",keys:["swelling","swollen","puffy"]},
+];
+const DISEASE_DB = [
+  {id:"common_cold",name:"Common Cold",symptoms:["runny_nose","sore_throat","sneezing","nasal_congestion","cough","fever"],redFlags:[]},
+  {id:"influenza",name:"Influenza (Flu)",symptoms:["high_fever","body_ache","chills","fatigue","headache","cough"],redFlags:["shortness_of_breath","chest_discomfort"]},
+  {id:"migraine",name:"Migraine",symptoms:["headache","nausea","light_sensitivity","throbbing_pain","one_sided_pain"],redFlags:["blurred_vision"]},
+  {id:"gastroenteritis",name:"Gastroenteritis",symptoms:["vomiting","diarrhea","stomach_pain","nausea","fever"],redFlags:["dizziness"]},
+  {id:"hypertension",name:"Hypertension",symptoms:["headache","dizziness","chest_discomfort","blurred_vision"],redFlags:["chest_discomfort","shortness_of_breath"]},
+  {id:"type2_diabetes",name:"Type 2 Diabetes",symptoms:["frequent_urination","excessive_thirst","fatigue","blurred_vision","weight_loss"],redFlags:[]},
+  {id:"uti",name:"Urinary Tract Infection",symptoms:["burning_urination","frequent_urination","pelvic_pain","fever"],redFlags:["high_fever","back_pain"]},
+  {id:"asthma",name:"Asthma",symptoms:["shortness_of_breath","wheezing","chest_discomfort","cough"],redFlags:["shortness_of_breath"]},
+  {id:"gerd",name:"Acid Reflux (GERD)",symptoms:["heartburn","regurgitation","chest_discomfort"],redFlags:["chest_discomfort"]},
+  {id:"allergic_rhinitis",name:"Allergic Rhinitis",symptoms:["sneezing","itchy_eyes","runny_nose","nasal_congestion"],redFlags:[]},
+  {id:"anxiety",name:"Anxiety Disorder",symptoms:["restlessness","rapid_heartbeat","trouble_sleeping","excessive_worry","fatigue"],redFlags:["chest_discomfort"]},
+  {id:"back_strain",name:"Lower Back Strain",symptoms:["back_pain","muscle_stiffness"],redFlags:[]},
+];
+const symptomById = id => SYMPTOM_LEXICON.find(s=>s.id===id);
+const labelFor = id => (symptomById(id)||{}).label || id;
+
+/* ===================== DATABASE 2 ===================== */
+const TREATMENT_DB = {
+  common_cold:{medicines:[{name:"Paracetamol 500mg",dose:"1 tablet",freq:"Every 6 hours if fever",duration:"3 days"},{name:"Cetirizine 10mg",dose:"1 tablet",freq:"Once at night",duration:"5 days"}],exercise:["Rest; avoid strenuous activity","Light walking once fever settles"],meal:["Warm fluids and clear soups","Vitamin C rich fruits","Avoid cold beverages"],tests:["No tests required unless symptoms persist beyond 7 days"]},
+  influenza:{medicines:[{name:"Paracetamol 650mg",dose:"1 tablet",freq:"Every 6-8 hours",duration:"4 days"},{name:"Oseltamivir 75mg",dose:"1 capsule",freq:"Twice daily",duration:"5 days"}],exercise:["Bed rest for 3 days","Resume light activity gradually"],meal:["High fluid intake","Light, easily digestible meals","Avoid dairy if congested"],tests:["Complete Blood Count (CBC)","Rapid influenza antigen test if within 48h of onset"]},
+  migraine:{medicines:[{name:"Sumatriptan 50mg",dose:"1 tablet",freq:"At onset; may repeat once after 2 hours",duration:"As needed"},{name:"Domperidone 10mg",dose:"1 tablet",freq:"Before meals if nauseous",duration:"3 days"}],exercise:["Rest in a dark, quiet room during an episode","Fixed sleep schedule","Gentle neck and shoulder stretches between episodes"],meal:["Avoid caffeine, chocolate, aged cheese","Do not skip meals","Maintain hydration"],tests:["No imaging required for typical presentation","MRI Brain only if neurological signs appear"]},
+  gastroenteritis:{medicines:[{name:"ORS solution",dose:"1 sachet in 1L water",freq:"Sip through the day",duration:"3 days"},{name:"Ondansetron 4mg",dose:"1 tablet",freq:"Twice daily if vomiting",duration:"2 days"}],exercise:["Rest until symptoms resolve"],meal:["BRAT diet — banana, rice, applesauce, toast","Small frequent meals","Avoid spicy and oily food"],tests:["Stool routine examination","Serum electrolytes if dehydration suspected"]},
+  hypertension:{medicines:[{name:"Amlodipine 5mg",dose:"1 tablet",freq:"Once daily, morning",duration:"Ongoing — review in 4 weeks"}],exercise:["30 min brisk walk, 5 days a week","Avoid heavy weight training until BP is controlled"],meal:["Low sodium diet (<5g salt/day)","Reduce processed and packaged food","Increase potassium-rich vegetables"],tests:["Home BP log — twice daily for 2 weeks","Lipid profile","Serum creatinine and electrolytes","ECG"]},
+  type2_diabetes:{medicines:[{name:"Metformin 500mg",dose:"1 tablet",freq:"Twice daily with meals",duration:"Ongoing — review in 6 weeks"}],exercise:["150 min moderate activity per week","10 min walk after each main meal"],meal:["Low glycemic index diet","Reduce refined sugar and white carbohydrates","Fixed meal timings"],tests:["HbA1c","Fasting and post-prandial blood glucose","Lipid profile","Urine microalbumin"]},
+  uti:{medicines:[{name:"Nitrofurantoin 100mg",dose:"1 capsule",freq:"Twice daily",duration:"5 days"},{name:"Paracetamol 500mg",dose:"1 tablet",freq:"If pain or fever",duration:"As needed"}],exercise:["Avoid strenuous activity until symptoms ease"],meal:["Increase water intake to 3L/day","Unsweetened cranberry juice","Avoid caffeine and alcohol"],tests:["Urine routine and microscopy","Urine culture and sensitivity"]},
+  asthma:{medicines:[{name:"Salbutamol inhaler",dose:"2 puffs",freq:"As needed for breathlessness",duration:"Ongoing"},{name:"Budesonide inhaler",dose:"2 puffs",freq:"Twice daily",duration:"Ongoing — review in 4 weeks"}],exercise:["Daily breathing exercises","Warm up before physical activity","Avoid known triggers before exertion"],meal:["Avoid known food allergens","Anti-inflammatory diet with omega-3 sources"],tests:["Spirometry with reversibility","Peak flow diary — 2 weeks","Chest X-ray if first presentation"]},
+  gerd:{medicines:[{name:"Omeprazole 20mg",dose:"1 capsule",freq:"Once daily before breakfast",duration:"2 weeks"}],exercise:["Do not lie down within 2 hours of eating","Light walk after meals","Raise head end of bed"],meal:["Avoid spicy, oily and citrus food","Smaller, more frequent meals","No late-night eating"],tests:["Upper GI endoscopy if symptoms persist beyond 4 weeks","H. pylori stool antigen test"]},
+  allergic_rhinitis:{medicines:[{name:"Cetirizine 10mg",dose:"1 tablet",freq:"Once daily at night",duration:"10 days"},{name:"Fluticasone nasal spray",dose:"1 spray each nostril",freq:"Once daily",duration:"2 weeks"}],exercise:["Avoid outdoor exercise during high pollen hours"],meal:["No specific restriction","Maintain hydration"],tests:["Absolute eosinophil count","Allergen skin prick panel if recurrent"]},
+  anxiety:{medicines:[{name:"Escitalopram 5mg",dose:"1 tablet",freq:"Once daily, morning",duration:"Ongoing — review in 4 weeks"}],exercise:["20 min daily walk or yoga","Structured breathing exercise before bed"],meal:["Reduce caffeine intake","Regular meal and sleep schedule"],tests:["Thyroid function test (to rule out hyperthyroidism)","ECG if palpitations are prominent"]},
+  back_strain:{medicines:[{name:"Ibuprofen 400mg",dose:"1 tablet",freq:"Twice daily after food",duration:"5 days"}],exercise:["Gentle stretching; avoid heavy lifting","Heat pack twice daily","Core strengthening after pain settles"],meal:["No specific restriction","Anti-inflammatory foods — turmeric, leafy greens"],tests:["No imaging for uncomplicated strain","X-ray lumbar spine if pain persists beyond 6 weeks"]},
+};
+const SYMPTOM_TRIGGERED_TESTS = [
+  {symptom:"chest_discomfort",test:"ECG",reason:"Chest discomfort reported"},
+  {symptom:"shortness_of_breath",test:"Pulse oximetry (SpO2)",reason:"Breathlessness reported"},
+  {symptom:"high_fever",test:"Complete Blood Count (CBC)",reason:"High fever reported"},
+  {symptom:"weight_loss",test:"Fasting blood glucose",reason:"Unexplained weight loss reported"},
+  {symptom:"excessive_thirst",test:"HbA1c",reason:"Excessive thirst reported"},
+  {symptom:"dizziness",test:"Blood pressure — sitting and standing",reason:"Dizziness reported"},
+  {symptom:"fatigue",test:"Haemoglobin / thyroid profile",reason:"Persistent fatigue reported"},
+  {symptom:"burning_urination",test:"Urine routine and microscopy",reason:"Urinary symptoms reported"},
+];
+
+/* ===================== AGENT: ANALYTICAL ===================== */
+const NEGATIONS = ["no","not","never","without","denies","deny","denied","does not","do not","did not","have not","has not","is not","free of","ruled out","negative for"];
+const CLAUSE_BREAK = /[,;]|\b(?:but|however|though|although|except)\b/;
+const HEDGES = ["maybe","might","possibly","sometimes","occasionally","a bit","slightly","mild"];
+const NUM_WORD = "one|two|three|four|five|six|seven|eight|nine|ten|couple of|few|several";
+const DURATION_RE = new RegExp("\\b(\\d+|a|an|"+NUM_WORD+")\\s*(hour|hours|day|days|week|weeks|month|months|year|years)\\b","gi");
+const SEVERITY_RE = /\b(mild|moderate|severe|unbearable|excruciating|slight|intense|terrible|really bad|very bad)\b/gi;
+
+function parseUtterances(raw){
+  return raw.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(line=>{
+    const m = line.match(/^(Doctor|Patient)\s*:\s*(.*)$/i);
+    if(m) return {speaker:m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(), text:m[2]};
+    return {speaker:"Unknown", text:line};
+  }).filter(u=>u.text.length>0);
+}
+function normalise(t){
+  return t.toLowerCase()
+    .replace(/can['’]t/g,"cannot").replace(/won['’]t/g,"will not")
+    .replace(/n['’]t\b/g," not").replace(/['’]s\b/g," is")
+    .replace(/[,;]/g," , ").replace(/[^\w\s,]/g," ").replace(/\s+/g," ").trim();
+}
+function isNegated(norm, idx){
+  const before = norm.slice(0, idx);
+  const parts = before.split(CLAUSE_BREAK);
+  const clause = parts[parts.length-1] || "";
+  const win = clause.split(" ").filter(Boolean).slice(-4);
+  if(!win.length) return false;
+  const joined = " "+win.join(" ")+" ";
+  return NEGATIONS.some(n => joined.includes(" "+n+" "));
+}
+function extractQualifiers(t){
+  return {
+    durations:[...t.matchAll(DURATION_RE)].map(m=>m[0].trim()),
+    severities:[...t.matchAll(SEVERITY_RE)].map(m=>m[0].trim()),
+  };
+}
+function analyzeTranscript(raw){
+  const utterances = parseUtterances(raw);
+  const hits = new Map(), negatedSet = new Map();
+  utterances.forEach(utt=>{
+    const norm = normalise(utt.text);
+    const sw = utt.speaker==="Patient" ? 1.0 : utt.speaker==="Doctor" ? 0.45 : 0.75;
+    const hedged = HEDGES.some(h=>norm.includes(h));
+    SYMPTOM_LEXICON.forEach(sym=>{
+      sym.keys.forEach(key=>{
+        const k = normalise(key);
+        let idx = norm.indexOf(k);
+        while(idx !== -1){
+          if(isNegated(norm, idx)){
+            const n = negatedSet.get(sym.id) || {id:sym.id,label:sym.label,evidence:[]};
+            n.evidence.push(utt.text.trim()); negatedSet.set(sym.id,n);
+          } else {
+            const spec = Math.min(1, 0.45 + k.split(" ").length*0.18);
+            const score = spec * sw * (hedged?0.7:1);
+            const acc = hits.get(sym.id) || {id:sym.id,label:sym.label,raw:0,mentions:0,evidence:[],speakers:new Set()};
+            acc.raw += score; acc.mentions += 1; acc.speakers.add(utt.speaker);
+            if(!acc.evidence.includes(utt.text.trim())) acc.evidence.push(utt.text.trim());
+            hits.set(sym.id, acc);
+          }
+          idx = norm.indexOf(k, idx + k.length);
+        }
+      });
+    });
+  });
+  negatedSet.forEach((_v,id)=>{ const h = hits.get(id); if(h && h.raw < 1.0) hits.delete(id); });
+  const matches = [...hits.values()].map(h=>({
+    id:h.id, label:h.label,
+    confidence: Math.min(0.99, 1 - Math.exp(-h.raw*1.35)),
+    mentions:h.mentions, evidence:h.evidence.slice(0,3), speakers:[...h.speakers],
+  })).sort((a,b)=>b.confidence-a.confidence);
+  return {matches, negated:[...negatedSet.values()], utterances, qualifiers:extractQualifiers(raw)};
+}
+
+/* --- DEVELOPER EXTENSION POINT: custom symptom rules --- */
+function customSymptomRules(ctx){
+  // WRITE YOUR OWN DETERMINISTIC RULES HERE. Return extra matches.
+  return [];
+}
+
+/* ===================== HISTORY COUNTS (frequency tallies, not ML) ===================== */
+const diagnosisFrequency = h => { const f={}; h.forEach(n=>{ if(n.diagnosisId) f[n.diagnosisId]=(f[n.diagnosisId]||0)+1; }); return f; };
+const planItemFrequency = (h,key) => { const f={}; h.forEach(n=>(n[key]||[]).forEach(i=>{ const name = typeof i==="string"?i:(i.name||i.text); if(name) f[name]=(f[name]||0)+1; })); return f; };
+const topEntries = (f,n=6) => Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,n);
+function agentAgreementRate(h){
+  const w = h.filter(x=>x.topSuggestionId); if(!w.length) return null;
+  const a = w.filter(x=>x.topSuggestionId===x.diagnosisId).length;
+  return {agreed:a, total:w.length, rate:a/w.length};
+}
+
+/* ===================== DIAGNOSIS & PLAN DATABASE CORRELATION ===================== */
+/* Weighted overlap scoring against the two databases, plus a frequency count
+   of the doctor's own past choices. No trained or predictive model. */
+const TREND_WEIGHT = 0.15;
+function correlateDiagnoses(symptomIds, history=[]){
+  const freq = diagnosisFrequency(history);
+  const maxFreq = Math.max(1, ...Object.values(freq));
+  const totalWeight = symptomIds.reduce((s,id)=>s+((symptomById(id)||{}).weight??1),0);
+  return DISEASE_DB.map(d=>{
+    const matched = d.symptoms.filter(s=>symptomIds.includes(s));
+    if(!matched.length) return null;
+    const mw = matched.reduce((s,id)=>s+((symptomById(id)||{}).weight??1),0);
+    const dw = d.symptoms.reduce((s,id)=>s+((symptomById(id)||{}).weight??1),0);
+    const recall = dw ? mw/dw : 0, precision = totalWeight ? mw/totalWeight : 0;
+    const base = recall*0.6 + precision*0.4;
+    const trendBoost = ((freq[d.id]||0)/maxFreq)*TREND_WEIGHT;
+    const flagged = (d.redFlags||[]).filter(s=>symptomIds.includes(s));
+    return {
+      id:d.id, name:d.name, score:Math.min(1, base+trendBoost), trendBoost,
+      matched, missing:d.symptoms.filter(s=>!symptomIds.includes(s)), redFlags:flagged,
+      rationale:`Matches ${matched.length} of ${d.symptoms.length} typical features`
+        + (flagged.length ? `; red flag present: ${flagged.map(labelFor).join(", ")}` : "")
+        + (freq[d.id] ? `; you have recorded this ${freq[d.id]} time(s) before` : ""),
+    };
+  }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,6);
+}
+/* --- DEVELOPER EXTENSION POINT: custom plan rules --- */
+function customPlanRules(ctx){
+  // Drug interactions, allergy checks, dose adjustment, department protocols.
+  return {};
+}
+function buildPlan(diseaseId, symptomIds, history=[]){
+  const t = TREATMENT_DB[diseaseId] || {medicines:[],exercise:[],meal:[],tests:[]};
+  const medFreq = planItemFrequency(history,"medicines");
+  const medicines = (t.medicines||[]).map(m=>({...m, include:true, timesPrescribed:medFreq[m.name]||0}))
+    .sort((a,b)=>b.timesPrescribed-a.timesPrescribed);
+  const exercise = (t.exercise||[]).map(text=>({text, include:true}));
+  const meal = (t.meal||[]).map(text=>({text, include:true}));
+  const testSet = new Map();
+  (t.tests||[]).forEach(x=>testSet.set(x.toLowerCase(),{text:x,include:true,reason:"Standard workup for this diagnosis"}));
+  SYMPTOM_TRIGGERED_TESTS.forEach(r=>{
+    if(symptomIds.includes(r.symptom) && !testSet.has(r.test.toLowerCase()))
+      testSet.set(r.test.toLowerCase(),{text:r.test,include:true,reason:r.reason});
+  });
+  const plan = {medicines, exercise, meal, tests:[...testSet.values()]};
+  const ex = customPlanRules({diseaseId,symptomIds,history,plan}) || {};
+  return {
+    medicines:[...plan.medicines,...(ex.medicines||[])],
+    exercise:[...plan.exercise,...(ex.exercise||[])],
+    meal:[...plan.meal,...(ex.meal||[])],
+    tests:[...plan.tests,...(ex.tests||[])],
+  };
+}
+const AUTO_ACCEPT_THRESHOLD = 0.5;
+function matchSymptoms(raw){
+  const r = analyzeTranscript(raw);
+  const extra = customSymptomRules({...r, rawText:raw}) || [];
+  const seen = new Set(r.matches.map(m=>m.id));
+  const merged = [...r.matches];
+  extra.forEach(m=>{ if(!seen.has(m.id)) merged.push(m); });
+  return {...r, matches: merged.sort((a,b)=>b.confidence-a.confidence)};
+}
+
+/* ===================== STORAGE ===================== */
+const LOGO_SRC = "data:image/png;base64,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iguWiZinGhFebUsYERd978X3Tj595D1bDbafT7L864duv2vfrihO9dIsPSK043T/xOh3Hru/XPDjLEcEmzrKcnrimddtkm3ZBDP0XsvnrLuZ6zW/Fo+/hOjyXzlR4LonJmd+9eYfCp5r/xNH6788dEfBcw0RMweee/1YdWHXBDOfODezSqDd62S1A4FsCMbDxYIto158/I5KqT8um2q01rfuO1eQnsA7cuLMz19/x3cd2y0AAHGafeWeW+67YXcUp7hcjQcROkm2szb0nccOfe+5w+fmmqHvGmKtkYh/+MKRKE4P3bTbrnprzO67DroG13eHdaczLfy1JO67kOAV3+s7hllpDfNR/NTLx4hYOwhKddL0a/ffvmesZk+Ljb/2j4+8/P5HbBc7R388PRslibPydFVQqt5cnF1HzLVy0dZiYelhRDRaKTpas2KlQCPUm1G6roLGFQHIEJcC762PP/2fl456jgawKzS0kvSLd970yK37o1XTeogQp1mtHP7DY/d///kjJydnwsAjYkTlKP2LN9459tFZV+vJ+aZtAlnpOxGz5zrvf3L+X59+yTBd3mT/3tGguqA6WiOCsleDu5DYnIFNHXT/9PJPauG5ON1Pq4WjfEefnKxPN6PAdVTP9XngwJ520r2pECDLzTUjw0NhECWpBnA01pvtc7PNveO1JFt+KIIhrrfaCycWAEZKIS+X8DDEw8Ww4LtpliOCRmy041acVkI/v8yRHc6VsD2h73746fSPXnwTEWyzGAJESfrIrfse+9xNa0kK29i14Hvf/sJ9P3rx92+fPtd1oUA5gB9PzbJiR+u1fJ9GO663osvNstor1LubbbFltTzFkvVy9YxGNz2IvuuwUlluuq5PbvrtliGqFIJdI0Nvf3zO8VylVGbMicmZG3aOLpsytmmRxYFAzI7Gaq+MemG0T1QKvEohmEyaiAoR4zSfb3eqpUJucnU5dsjZcHoKvnt6eu7J5w8bYkcjMyNCFKf33nDdX9xza5Kt9eezd6GD+PgjB5965djrH562DLFSnutYZ3wti7ZGcLR7ucv7UoAuWqE2IjfWS8OAdX0uKInbCRv7J0bf+ujTbkoa8eTkTLpcxq/bg5akzU6ssRvDB65TCQNDfPEJJ+bAdUfK4bnZhs3ctpLk09nG/onRyy1obKQTTcyB50zONb/33OE0M24fPXft3fVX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";
+const KEY = "carebridge.notes.v2";
+const LEGACY_KEYS = ["medihelp.notes.v2","cadence.notes.v2"];
+const loadNotes = () => { try{ const r = [KEY,...LEGACY_KEYS].map(k=>localStorage.getItem(k)).find(Boolean); return r?JSON.parse(r):[] ; }catch(e){ return []; } };
+const saveNote = n => { const all = [n, ...loadNotes()]; try{ localStorage.setItem(KEY, JSON.stringify(all)); }catch(e){} return all; };
+const clearNotes = () => { try{ [KEY,...LEGACY_KEYS].forEach(k=>localStorage.removeItem(k)); }catch(e){} return []; };
+
+/* ===================== SPEAKER SEPARATION FROM AUDIO ===================== */
+/* Classical signal processing, not a trained voice-ID model or a cloud
+   diarization service. Three steps:
+     1. Pitch detection — autocorrelation on the raw waveform (the same
+        family of technique used in guitar tuners).
+     2. Clustering — 2-means over this conversation's own pitch readings only.
+        No training data, nothing remembered between sessions.
+     3. Role labelling — the cluster with more question-shaped phrases is
+        called "Doctor"; a plain word-count rule, not a classifier.
+   Reliable when the two voices differ in pitch range; the doctor can Swap or
+   fix any line at any point, since nothing here is the final word. */
+
+function detectPitch(buf, sampleRate){
+  const SIZE = buf.length;
+  let rms=0; for(let i=0;i<SIZE;i++) rms += buf[i]*buf[i];
+  rms = Math.sqrt(rms/SIZE);
+  if (rms < 0.01) return null;
+
+  const threshold = 0.2;
+  let start=0; while(start<SIZE/2 && Math.abs(buf[start])<threshold) start++;
+  let end=SIZE-1; while(end>SIZE/2 && Math.abs(buf[end])<threshold) end--;
+  const trimmed = buf.slice(start,end);
+  const n = trimmed.length;
+  if (n < 8) return null;
+
+  const corr = new Float32Array(n);
+  for(let lag=0; lag<n; lag++){
+    let sum=0; for(let i=0;i<n-lag;i++) sum += trimmed[i]*trimmed[i+lag];
+    corr[lag]=sum;
+  }
+  let d=0; while(d<n-1 && corr[d]>corr[d+1]) d++;
+  let bestLag=-1, bestVal=-Infinity;
+  for(let i=d;i<n;i++){ if(corr[i]>bestVal){ bestVal=corr[i]; bestLag=i; } }
+  if (bestLag<=0) return null;
+
+  const y1=corr[bestLag-1]??corr[bestLag], y2=corr[bestLag], y3=corr[bestLag+1]??corr[bestLag];
+  const denom = y1+y3-2*y2;
+  const shift = denom ? (y1-y3)/(2*denom) : 0;
+  const refinedLag = bestLag + shift;
+  const hz = sampleRate/refinedLag;
+  if (hz < 70 || hz > 400) return null;
+  return hz;
+}
+
+function twoMeansCluster(values){
+  const distinct = [...new Set(values)];
+  if (distinct.length < 2) return null;
+  let c0=Math.min(...values), c1=Math.max(...values);
+  for(let iter=0; iter<8; iter++){
+    const g0=[], g1=[];
+    values.forEach(v => (Math.abs(v-c0)<=Math.abs(v-c1) ? g0 : g1).push(v));
+    if(g0.length) c0 = g0.reduce((a,b)=>a+b,0)/g0.length;
+    if(g1.length) c1 = g1.reduce((a,b)=>a+b,0)/g1.length;
+  }
+  return { centroids:[c0,c1], assign: hz => (Math.abs(hz-c0)<=Math.abs(hz-c1) ? 0 : 1) };
+}
+
+const QUESTION_MARKERS = ["?","any ","do you","does it","did you","have you","has it",
+  "how long","how often","how bad","when did","since when","on a scale","can you describe","what brings","tell me about"];
+function questionScore(text){
+  const t = text.toLowerCase();
+  return QUESTION_MARKERS.reduce((n,m)=> n + (t.includes(m)?1:0), 0);
+}
+function guessDoctorCluster(utterances){
+  const score=[0,0], count=[0,0];
+  utterances.forEach((u,i)=>{
+    score[u.cluster]+=questionScore(u.text); count[u.cluster]+=1;
+    if(i===0) score[u.cluster]+=0.5;
+  });
+  const d0 = count[0]?score[0]/count[0]:0, d1 = count[1]?score[1]/count[1]:0;
+  return d0>=d1 ? 0 : 1;
+}
+function guessRoleFromText(text, isFirstLine){
+  const score = questionScore(text) + (isFirstLine?0.5:0);
+  return score>=1 ? "Doctor" : "Patient";
+}
+
+function createDiarizer(){
+  const utterances = [];
+  let manualSwap = false;
+  function relabel(){
+    const withPitch = utterances.filter(u=>u.hz!=null);
+    const cluster = twoMeansCluster(withPitch.map(u=>u.hz));
+    if(!cluster){
+      return utterances.map((u,i)=>({...u, role:guessRoleFromText(u.text,i===0), confidence:"low", method:"text-only (gathering voice samples)"}));
+    }
+    const clustered = withPitch.map(u=>({...u, cluster:cluster.assign(u.hz)}));
+    let doctorCluster = guessDoctorCluster(clustered);
+    if(manualSwap) doctorCluster = doctorCluster===0 ? 1 : 0;
+    let pi=0;
+    return utterances.map(u=>{
+      if(u.hz==null) return {...u, role:guessRoleFromText(u.text,false), confidence:"low", method:"text-only (no clear pitch)"};
+      const c = clustered[pi++].cluster;
+      return {...u, role: c===doctorCluster?"Doctor":"Patient",
+        confidence: withPitch.length>=4?"high":"medium", method:`voice pitch (~${Math.round(u.hz)} Hz)`};
+    });
+  }
+  return {
+    add(text,hz){ utterances.push({text, hz: hz??null}); return relabel(); },
+    swap(){ manualSwap = !manualSwap; return relabel(); },
+    reset(){ utterances.length = 0; manualSwap = false; },
+  };
+}
+
+/* True when this page is running inside another page's frame. Browsers refuse
+   microphone permission to a frame unless the host page explicitly grants it,
+   so dictation cannot work here — opening the page in its own tab fixes it. */
+/* True when the page was opened straight from disk (double-clicked). Browsers treat
+   that as a one-off origin, so Chrome may ask for the microphone again each time
+   dictation starts. Served from localhost the permission is remembered. */
+function isLocalFile(){ return window.location.protocol === "file:"; }
+
+function isEmbedded(){
+  try { return window.self !== window.top; } catch(e) { return true; }
+}
+
+/* Combines SpeechRecognition (transcript) with a parallel getUserMedia +
+   Web Audio pitch tracker (speaker labels). Both run entirely on-device;
+   neither sends audio anywhere. Timing note: the Web Speech API gives no
+   precise per-phrase timestamps, so pitch samples are bucketed since the
+   previous finalised phrase — a reasonable approximation, not frame-exact. */
+function useDictation(){
+  const [supported,setSupported]=useState(false);
+  const [micAvailable,setMicAvailable]=useState(false);
+  const [listening,setListening]=useState(false);
+  const [interim,setInterim]=useState("");
+  const [error,setError]=useState(null);
+  const [utterances,setUtterances]=useState([]);
+
+  const recRef=useRef(null), restart=useRef(false);
+  const audioCtxRef=useRef(null), streamRef=useRef(null), pitchLoopRef=useRef(null);
+  const pitchBufferRef=useRef([]);
+  const diarizerRef=useRef(createDiarizer());
+
+  useEffect(()=>{
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ setSupported(false); return; }
+    setSupported(true);
+    const r = new SR(); r.continuous=true; r.interimResults=true; r.lang="en-US";
+    r.onresult = e => {
+      let fin="", int="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript;
+        if(e.results[i].isFinal) fin+=t; else int+=t;
+      }
+      setInterim(int);
+      if(fin.trim()){
+        const samples = pitchBufferRef.current.map(s=>s.hz).filter(h=>h!=null);
+        pitchBufferRef.current = [];
+        let hz = null;
+        if(samples.length){ const sorted=[...samples].sort((a,b)=>a-b); hz = sorted[Math.floor(sorted.length/2)]; }
+        setUtterances(diarizerRef.current.add(fin.trim(), hz));
+      }
+    };
+    r.onerror = e => {
+      if(e.error==="no-speech"||e.error==="aborted") return;
+      setError(e.error==="not-allowed"
+        ? (isEmbedded()
+            ? "The microphone is blocked because this page is running inside a frame. Open it in its own tab, then allow the microphone when the browser asks."
+            : isLocalFile()
+              ? "Microphone access was blocked. Chrome asks again each time for a page opened from a file: click Allow when it asks, or serve this file from localhost (see the note above the dictation buttons)."
+              : "Microphone access was blocked. Click the microphone icon in the address bar, allow it for this site, and start dictation again.")
+        : "Dictation stopped: "+e.error);
+      restart.current=false; setListening(false);
+    };
+    r.onend = () => {
+      if(restart.current){ try{ r.start(); }catch(err){ setListening(false); } }
+      else { setListening(false); setInterim(""); }
+    };
+    recRef.current=r;
+    return ()=>{ restart.current=false; try{ r.stop(); }catch(e){} };
+  },[]);
+
+  const startPitchTracking = useCallback(async ()=>{
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      streamRef.current = stream;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx(); audioCtxRef.current = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+      source.connect(analyser);
+      setMicAvailable(true);
+      const buf = new Float32Array(analyser.fftSize);
+      const tick = () => {
+        analyser.getFloatTimeDomainData(buf);
+        const hz = detectPitch(buf, ctx.sampleRate);
+        pitchBufferRef.current.push({hz, t:Date.now()});
+        const cutoff = Date.now()-8000;
+        pitchBufferRef.current = pitchBufferRef.current.filter(s=>s.t>=cutoff);
+        pitchLoopRef.current = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch(e){ setMicAvailable(false); }
+  },[]);
+
+  const stopPitchTracking = useCallback(()=>{
+    if(pitchLoopRef.current) cancelAnimationFrame(pitchLoopRef.current);
+    pitchLoopRef.current = null;
+    streamRef.current && streamRef.current.getTracks().forEach(t=>t.stop());
+    streamRef.current = null;
+    audioCtxRef.current && audioCtxRef.current.close().catch(()=>{});
+    audioCtxRef.current = null;
+    setMicAvailable(false);
+  },[]);
+
+  useEffect(()=> ()=>stopPitchTracking(), [stopPitchTracking]);
+
+  const start = useCallback(()=>{
+    if(!recRef.current) return;
+    setError(null); restart.current=true; startPitchTracking();
+    try{ recRef.current.start(); setListening(true); }catch(e){}
+  },[startPitchTracking]);
+
+  const stop = useCallback(()=>{
+    restart.current=false;
+    try{ recRef.current && recRef.current.stop(); }catch(e){}
+    stopPitchTracking(); setListening(false); setInterim("");
+  },[stopPitchTracking]);
+
+  const swapSpeakers = useCallback(()=> setUtterances(diarizerRef.current.swap()), []);
+  const resetTranscript = useCallback(()=>{ diarizerRef.current.reset(); setUtterances([]); pitchBufferRef.current=[]; }, []);
+  const setLineRole = useCallback((index, role)=>{
+    setUtterances(prev => prev.map((u,i)=> i===index ? {...u, role, confidence:"manual", method:"set by doctor"} : u));
+  }, []);
+
+  return {supported, micAvailable, listening, interim, error, utterances, start, stop, swapSpeakers, resetTranscript, setLineRole};
+}
+
+
+/* ===================== UI ===================== */
+const SAMPLE = `Doctor: What brings you in today?
+Patient: I've had a really bad headache for two days now.
+Doctor: Any nausea, or does light bother you?
+Patient: Yes, bright light bothers me a lot and I feel queasy most of the day.
+Doctor: Is it a throbbing pain or constant pressure?
+Patient: It's throbbing, on the right side of my head.
+Doctor: Any fever or cough?
+Patient: No fever, no cough.
+Doctor: How is your sleep?
+Patient: Not sleeping well, I keep waking up at night.`;
+
+const STEPS = [
+  {id:1,label:"Transcript",icon:IcMic},
+  {id:2,label:"Symptoms",icon:IcList},
+  {id:3,label:"Diagnosis",icon:IcStetho},
+  {id:4,label:"Plan",icon:IcClip},
+  {id:5,label:"Note",icon:IcSign},
+];
+
+function Stepper({current}){
+  return (
+    <nav className="rail no-print" aria-label="Consultation progress">
+      {STEPS.map((s,i)=>{
+        const Icon=s.icon, active=current===s.id, done=current>s.id;
+        return (
+          <div className="step-row" key={s.id}>
+            <div className="step-marks">
+              <div className={"step-dot"+(active?" active":done?" done":"")}>
+                <Icon size={13} color={active?"#fff":"var(--green)"}/>
+              </div>
+              {i<STEPS.length-1 && <div className="step-line"/>}
+            </div>
+            <div className={"step-label"+(active?" active":"")}>{s.label}</div>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+function TranscriptStep(p){
+  const {supported,micAvailable,listening,interim,error,utterances,start,stop,swapSpeakers,resetTranscript,setLineRole} = useDictation();
+  const embedded = isEmbedded();
+  const [autoLabelNote,setAutoLabelNote] = useState("");
+  const hasDraft = utterances.length>0;
+
+  const commitDraft = () => {
+    const lines = utterances.map(u=>`${u.role}: ${u.text}`).join("\n");
+    p.setTranscript(prev => prev ? prev+"\n"+lines : lines);
+    resetTranscript();
+  };
+  const autoLabelTypedText = () => {
+    const lines = p.transcript.split("\n");
+    let firstSeen=false, changed=0;
+    const labelled = lines.map(line=>{
+      const trimmed=line.trim();
+      if(!trimmed) return line;
+      if(/^(Doctor|Patient)\s*:/i.test(trimmed)){ firstSeen=true; return line; }
+      const role = guessRoleFromText(trimmed, !firstSeen);
+      firstSeen=true; changed++;
+      return `${role}: ${trimmed}`;
+    });
+    p.setTranscript(labelled.join("\n"));
+    setAutoLabelNote(changed>0 ? `Labelled ${changed} line${changed===1?"":"s"} using sentence shape — no audio available for typed text, so review these.` : "Every line already had an explicit speaker tag.");
+  };
+  const confidenceDot = level => {
+    const color = {high:"var(--green)",medium:"var(--amber)",low:"var(--ink-faint)",manual:"var(--green)"}[level] || "var(--ink-faint)";
+    return <span style={{display:"inline-block",width:6,height:6,borderRadius:"50%",background:color,marginRight:5}}/>;
+  };
+  const pitchSummary = useMemo(()=>{
+    const withHz = utterances.filter(u=>u.hz!=null);
+    return withHz.length ? `${withHz.length} voice sample${withHz.length===1?"":"s"} measured` : null;
+  },[utterances]);
+
+  return (
+    <div>
+      <h2>Record the consultation</h2>
+      <p className="lede">Dictate using your computer's built-in speech-to-text. CareBridge automatically works out which lines are the doctor and which are the patient from the sound of the two voices — no manual tagging needed. You can also type or paste a transcript directly.</p>
+
+      <div className="card">
+        <div className="card-head"><IcFile color="var(--green)"/> Consultation details</div>
+        <div className="grid3">
+          <div><label className="field" htmlFor="doc">Doctor name</label><input id="doc" className="input" value={p.doctorName} onChange={e=>p.setDoctorName(e.target.value)}/></div>
+          <div><label className="field" htmlFor="reg">Registration no.</label><input id="reg" className="input" value={p.doctorReg} onChange={e=>p.setDoctorReg(e.target.value)} placeholder="e.g. TN/12345"/></div>
+          <div><label className="field" htmlFor="pat">Patient name</label><input id="pat" className="input" value={p.patientName} onChange={e=>p.setPatientName(e.target.value)} placeholder="e.g. Meena Iyer"/></div>
+          <div><label className="field" htmlFor="age">Age</label><input id="age" className="input" value={p.patientAge} onChange={e=>p.setPatientAge(e.target.value)} placeholder="34"/></div>
+          <div><label className="field" htmlFor="sex">Sex</label><input id="sex" className="input" value={p.patientSex} onChange={e=>p.setPatientSex(e.target.value)} placeholder="F / M / Other"/></div>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="card-head"><IcMic color="var(--green)"/> Dictate with automatic speaker detection</div>
+        {embedded && (
+          <div className="warn" style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+            <span style={{flex:1,minWidth:240}}>Dictation needs its own browser tab — a framed page cannot be given microphone access.</span>
+            <a className="btn btn-secondary" href={window.location.href} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}><IcMic size={14}/> Open in a new tab</a>
+          </div>
+        )}
+        {isLocalFile() && !embedded && (
+          <div className="hint" style={{marginBottom:10}}>
+            Opened from a file: dictation works, but Chrome may ask for the microphone each time you press Start. For a one-time
+            permission, serve this file from localhost — in a terminal inside its folder run <code>python3 -m http.server 5173</code>,
+            then open <code>http://localhost:5173/CareBridge.html</code>.
+          </div>
+        )}
+        {!supported && !embedded && <div className="warn">This browser has no built-in dictation engine. Chrome and Edge support it; everywhere else, type or paste the transcript below and use "Auto-label typed text".</div>}
+        {error && <div className="warn">{error}</div>}
+        <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:12}}>
+          {supported && (listening
+            ? <button className="btn btn-rec" onClick={stop}><IcSquare size={12}/> Stop dictation</button>
+            : <button className="btn btn-secondary" onClick={start}><IcMic size={14}/> Start dictation</button>)}
+          {listening && <span className="hint">{micAvailable ? "Listening — measuring each voice to tell doctor and patient apart." : "Listening (voice measurement unavailable — using sentence shape instead)."}{interim && <span style={{fontStyle:"italic"}}> …{interim}</span>}</span>}
+        </div>
+
+        {hasDraft && (
+          <div style={{border:"1px solid var(--line)",borderRadius:6,padding:12,marginBottom:12}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8,flexWrap:"wrap",gap:8}}>
+              <span className="hint">{pitchSummary || "Listening for distinct voices…"}</span>
+              <button className="btn-link" onClick={swapSpeakers}>Swap Doctor ↔ Patient</button>
+            </div>
+            {utterances.map((u,i)=>(
+              <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:10,padding:"4px 0",borderTop:i?"1px solid var(--hair)":"none"}}>
+                <div style={{fontSize:13}}>
+                  <span style={{fontWeight:600,color:u.role==="Doctor"?"var(--green)":"var(--amber)"}}>{u.role}:</span> {u.text}
+                </div>
+                <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
+                  <span className="hint" title={u.method}>{confidenceDot(u.confidence)}{u.method}</span>
+                  <button className="btn-link" onClick={()=>setLineRole(i, u.role==="Doctor"?"Patient":"Doctor")}>fix</button>
+                </div>
+              </div>
+            ))}
+            <div className="row-end" style={{marginTop:10}}>
+              <button className="btn-link" onClick={resetTranscript}>Discard</button>
+              <button className="btn btn-secondary" onClick={commitDraft}>Add to transcript below</button>
+            </div>
+          </div>
+        )}
+        <div className="hint" style={{marginBottom:6}}>
+          Speaker labels come from an explicit <code>Doctor:</code>/<code>Patient:</code> tag if typed, otherwise the
+          measured pitch of the voice while dictating — signal measurement within this one conversation, not a
+          trained voice-recognition model. Always check the labels look right.
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="card-head"><IcFile color="var(--green)"/> Raw transcript</div>
+        <div style={{display:"flex",justifyContent:"flex-end",gap:14,marginBottom:6}}>
+          <button className="btn-link" onClick={()=>p.setTranscript(SAMPLE)}>Load sample</button>
+          <button className="btn-link" onClick={autoLabelTypedText}>Auto-label typed text</button>
+          <button className="btn-link" onClick={()=>{p.setTranscript(""); setAutoLabelNote("");}}><IcTrash size={12}/> Clear</button>
+        </div>
+        {autoLabelNote && <div className="hint" style={{marginBottom:6}}>{autoLabelNote}</div>}
+        <textarea className="transcript" value={p.transcript} onChange={e=>p.setTranscript(e.target.value)} aria-label="Raw transcript"
+          placeholder={"Doctor: What brings you in today?\nPatient: I've had a headache for two days..."}/>
+      </div>
+
+      <div className="row-end">
+        <button className="btn btn-primary" disabled={!p.transcript.trim()} onClick={p.onNext}>Match against database <IcRight size={14}/></button>
+      </div>
+    </div>
+  );
+}
+
+function SymptomsStep({analysis,accepted,setAccepted,extraSymptoms,setExtraSymptoms,onBack,onNext}){
+  const [draft,setDraft]=useState("");
+  const toggle = id => setAccepted(prev => prev.includes(id) ? prev.filter(x=>x!==id) : [...prev,id]);
+  const addCustom = () => {
+    const label = draft.trim(); if(!label) return;
+    const id = "custom_"+label.toLowerCase().replace(/\s+/g,"_");
+    if(!extraSymptoms.some(s=>s.id===id)){ setExtraSymptoms(p=>[...p,{id,label}]); setAccepted(p=>[...p,id]); }
+    setDraft("");
+  };
+  const preds = (analysis&&analysis.matches)||[], neg=(analysis&&analysis.negated)||[];
+  const q = (analysis&&analysis.qualifiers)||{durations:[],severities:[]};
+  return (
+    <div>
+      <h2>Symptoms found in the transcript</h2>
+      <p className="lede">Each line was matched against the symptom database by phrase — a lookup, not a prediction. Every match shows what phrase triggered it. Untick anything that doesn't apply, and add whatever the transcript missed — the final list is entirely yours.</p>
+      <div className="card">
+        <div className="card-head"><IcList color="var(--green)"/> From the transcript</div>
+        {!preds.length && <div className="hint">No recognised symptom phrases. Add them manually below, or go back and extend the transcript.</div>}
+        {preds.map(p=>(
+          <div className="item" key={p.id}>
+            <input type="checkbox" id={"sym-"+p.id} checked={accepted.includes(p.id)} onChange={()=>toggle(p.id)}/>
+            <div className="item-body">
+              <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"baseline"}}>
+                <label htmlFor={"sym-"+p.id} style={{fontSize:13.5,fontWeight:500}}>{p.label}</label>
+                <span className="confidence">{Math.round(p.confidence*100)}% confidence</span>
+              </div>
+              <div className="meter" style={{marginTop:4}}><span style={{width:(p.confidence*100)+"%"}}/></div>
+              <div className="evidence">heard: “{p.evidence[0]}”{p.mentions>1 && " · mentioned "+p.mentions+"×"}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      {neg.length>0 && (
+        <div className="card">
+          <div className="card-head"><IcBan color="var(--danger)"/> Explicitly ruled out</div>
+          <div className="hint" style={{marginBottom:8}}>Detected as denied in conversation, so excluded from the symptom list. Tick one to override.</div>
+          {neg.map(n=>(
+            <div className="item" key={n.id}>
+              <input type="checkbox" id={"neg-"+n.id} checked={accepted.includes(n.id)} onChange={()=>toggle(n.id)}/>
+              <div className="item-body">
+                <label htmlFor={"neg-"+n.id} style={{fontSize:13.5}}>{n.label}</label>
+                <div className="evidence">heard: “{n.evidence[0]}”</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="card">
+        <div className="card-head"><IcPlus color="var(--green)"/> Added by the doctor</div>
+        {extraSymptoms.map(s=>(
+          <div className="item" key={s.id}>
+            <input type="checkbox" id={"ex-"+s.id} checked={accepted.includes(s.id)} onChange={()=>toggle(s.id)}/>
+            <div className="item-body" style={{display:"flex",justifyContent:"space-between"}}>
+              <label htmlFor={"ex-"+s.id} style={{fontSize:13.5}}>{s.label}</label>
+              <button className="btn-link" onClick={()=>{setExtraSymptoms(p=>p.filter(x=>x.id!==s.id));setAccepted(p=>p.filter(x=>x!==s.id));}}>Remove</button>
+            </div>
+          </div>
+        ))}
+        <div style={{display:"flex",gap:8,marginTop:10}}>
+          <input className="input" style={{maxWidth:300}} value={draft} onChange={e=>setDraft(e.target.value)}
+                 onKeyDown={e=>e.key==="Enter"&&addCustom()} placeholder="Add a symptom, e.g. Neck stiffness"/>
+          <button className="btn btn-secondary" onClick={addCustom}><IcPlus size={13}/> Add</button>
+        </div>
+      </div>
+      {(q.durations.length>0||q.severities.length>0) && (
+        <div className="card">
+          <div className="card-head">Context picked up</div>
+          <div className="hint">
+            {q.durations.length>0 && <>Duration mentioned: {q.durations.join(", ")}. </>}
+            {q.severities.length>0 && <>Severity mentioned: {q.severities.join(", ")}.</>}
+          </div>
+        </div>
+      )}
+      <div className="row-between">
+        <button className="btn btn-ghost" onClick={onBack}><IcLeft size={14}/> Back</button>
+        <button className="btn btn-primary" disabled={!accepted.length} onClick={onNext}>
+          Confirm {accepted.length} symptom{accepted.length===1?"":"s"} <IcRight size={14}/>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function DiagnosisStep({candidates,symptomLabels,onPick,onPickCustom,onBack}){
+  const [custom,setCustom]=useState("");
+  return (
+    <div>
+      <h2>Possible conditions</h2>
+      <p className="lede">Ranked by how well each condition's typical picture fits the confirmed symptoms, nudged slightly by what you have diagnosed before. Nothing is recorded until you select one — the selection is the clinical decision.</p>
+      <div className="hint" style={{marginBottom:14}}>Assessed on: {symptomLabels.join(", ")}</div>
+      {candidates.map(c=>(
+        <button className="choice" key={c.id} onClick={()=>onPick(c)}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:6}}>
+            <span style={{fontSize:15,fontWeight:600}}>{c.name}</span>
+            <span className="confidence">{Math.round(c.score*100)}% fit</span>
+          </div>
+          <div className="meter" style={{marginBottom:8}}><span style={{width:(c.score*100)+"%"}}/></div>
+          <div className="hint">{c.rationale}</div>
+          <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:8}}>
+            {c.matched.map(m=><span className="pill" key={m}>{labelFor(m)}</span>)}
+            {c.redFlags.length>0 && <span className="pill flag"><IcAlert size={10}/> red flag</span>}
+          </div>
+          {c.missing.length>0 && <div className="hint" style={{marginTop:6}}>Not reported: {c.missing.map(labelFor).join(", ")}</div>}
+        </button>
+      ))}
+      {!candidates.length && <div className="card"><div className="hint">No condition in the reference set matches this symptom combination. Record the diagnosis manually below.</div></div>}
+      <div className="card" style={{marginTop:16}}>
+        <div className="card-head">Record a different diagnosis</div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+          <input className="input" style={{maxWidth:320}} value={custom} onChange={e=>setCustom(e.target.value)}
+                 onKeyDown={e=>e.key==="Enter"&&custom.trim()&&onPickCustom(custom.trim())} placeholder="Type the diagnosis"/>
+          <button className="btn btn-secondary" disabled={!custom.trim()} onClick={()=>onPickCustom(custom.trim())}>Use this diagnosis</button>
+        </div>
+        <div className="hint" style={{marginTop:8}}>A manual diagnosis has no treatment template, so the next step starts empty for you to fill in.</div>
+      </div>
+      <div className="row-between"><button className="btn btn-ghost" onClick={onBack}><IcLeft size={14}/> Back</button></div>
+    </div>
+  );
+}
+
+function TextList({items,setItems,placeholder}){
+  const upd=(i,patch)=>setItems(prev=>prev.map((x,xi)=>xi===i?{...x,...patch}:x));
+  return (
+    <>
+      {items.map((it,i)=>(
+        <div className="item" key={i}>
+          <input type="checkbox" checked={it.include} onChange={()=>upd(i,{include:!it.include})}/>
+          <div className="item-body">
+            <input className="input mini" value={it.text} onChange={e=>upd(i,{text:e.target.value})} placeholder={placeholder}/>
+            {it.reason && <div className="reason">{it.reason}</div>}
+          </div>
+          <button className="btn-link" aria-label="Remove" onClick={()=>setItems(p=>p.filter((_,xi)=>xi!==i))}><IcTrash size={13}/></button>
+        </div>
+      ))}
+      <button className="btn-link" style={{marginTop:8}} onClick={()=>setItems(p=>[...p,{text:"",include:true}])}><IcPlus size={12}/> Add line</button>
+    </>
+  );
+}
+
+function PlanStep({diagnosisName,medicines,setMedicines,tests,setTests,exercise,setExercise,meal,setMeal,onBack,onNext}){
+  const upd=(i,patch)=>setMedicines(prev=>prev.map((x,xi)=>xi===i?{...x,...patch}:x));
+  return (
+    <div>
+      <h2>Plan for {diagnosisName}</h2>
+      <p className="lede">Drawn from the treatment reference set for this diagnosis, plus tests triggered by individual symptoms. Every line is editable and every line can be removed — accept only what you intend to prescribe.</p>
+      <div className="card">
+        <div className="card-head"><IcPill color="var(--amber)"/> Medicines</div>
+        <div className="grid4" style={{fontSize:11.5,color:"var(--ink-faint)",paddingLeft:25,marginBottom:4}}>
+          <span>Medicine</span><span>Dose</span><span>When / how often</span><span>Duration</span>
+        </div>
+        {medicines.map((m,i)=>(
+          <div className="item" key={i}>
+            <input type="checkbox" checked={m.include} onChange={()=>upd(i,{include:!m.include})}/>
+            <div className="item-body">
+              <div className="grid4">
+                <input className="input mini" value={m.name} onChange={e=>upd(i,{name:e.target.value})} placeholder="Name and strength"/>
+                <input className="input mini" value={m.dose} onChange={e=>upd(i,{dose:e.target.value})} placeholder="1 tablet"/>
+                <input className="input mini" value={m.freq} onChange={e=>upd(i,{freq:e.target.value})} placeholder="Twice daily after food"/>
+                <input className="input mini" value={m.duration} onChange={e=>upd(i,{duration:e.target.value})} placeholder="5 days"/>
+              </div>
+              {m.timesPrescribed>0 && <div className="reason">You have prescribed this {m.timesPrescribed}× before</div>}
+            </div>
+            <button className="btn-link" aria-label="Remove" onClick={()=>setMedicines(p=>p.filter((_,xi)=>xi!==i))}><IcTrash size={13}/></button>
+          </div>
+        ))}
+        <button className="btn-link" style={{marginTop:8}} onClick={()=>setMedicines(p=>[...p,{name:"",dose:"",freq:"",duration:"",include:true}])}><IcPlus size={12}/> Add medicine</button>
+      </div>
+      <div className="card"><div className="card-head"><IcFlask color="var(--green)"/> Tests to be taken</div>
+        <TextList items={tests} setItems={setTests} placeholder="e.g. Complete Blood Count"/></div>
+      <div className="card"><div className="card-head"><IcDumb color="var(--green)"/> Exercise plan</div>
+        <TextList items={exercise} setItems={setExercise} placeholder="e.g. 30 min brisk walk, 5 days a week"/></div>
+      <div className="card"><div className="card-head"><IcSalad color="var(--olive)"/> Meal plan</div>
+        <TextList items={meal} setItems={setMeal} placeholder="e.g. Low sodium diet"/></div>
+      <div className="row-between">
+        <button className="btn btn-ghost" onClick={onBack}><IcLeft size={14}/> Back</button>
+        <button className="btn btn-primary" onClick={onNext}>Preview consultation note <IcRight size={14}/></button>
+      </div>
+    </div>
+  );
+}
+
+function NoteStep(p){
+  const meds=p.medicines.filter(m=>m.include&&m.name.trim());
+  const tst=p.tests.filter(t=>t.include&&t.text.trim());
+  const exr=p.exercise.filter(e=>e.include&&e.text.trim());
+  const mel=p.meal.filter(m=>m.include&&m.text.trim());
+  const now=new Date();
+  return (
+    <div>
+      <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16,gap:10,flexWrap:"wrap"}}>
+        <h2>Consultation note</h2>
+        <div style={{display:"flex",gap:8}}>
+          {!p.signed
+            ? <button className="btn btn-primary" onClick={p.onSign}><IcSign size={14}/> Sign and save</button>
+            : <>
+                <button className="btn btn-secondary" onClick={()=>window.print()}><IcPrint size={13}/> Print</button>
+                <button className="btn btn-primary" onClick={p.onNew}><IcFilePlus size={14}/> New consultation</button>
+              </>}
+        </div>
+      </div>
+      {!p.signed && <div className="warn no-print">Unsigned. This becomes a valid prescription only once you sign it — review every line first.</div>}
+      <div className="note">
+        <div className="note-head">
+          <div>
+            <h3 style={{fontSize:21}}>Consultation Notes</h3>
+            <div className="hint">{now.toLocaleDateString()} · {now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</div>
+          </div>
+          <div style={{textAlign:"right",fontSize:12.5}}>
+            <div style={{fontWeight:600}}>{p.doctorName||"—"}</div>
+            <div className="hint">{p.doctorReg ? "Reg. "+p.doctorReg : "Attending physician"}</div>
+          </div>
+        </div>
+        <div className="grid3 note-block" style={{fontSize:12.5}}>
+          <div><span className="hint">Patient</span><br/>{p.patientName||"—"}</div>
+          <div><span className="hint">Age</span><br/>{p.patientAge||"—"}</div>
+          <div><span className="hint">Sex</span><br/>{p.patientSex||"—"}</div>
+        </div>
+        <div className="note-block">
+          <div className="note-title">Symptoms</div>
+          {p.symptomLabels.length ? <ol>{p.symptomLabels.map((s,i)=><li key={i}>{s}</li>)}</ol> : <div style={{fontSize:13}}>None recorded</div>}
+        </div>
+        <div className="note-block">
+          <div className="note-title">Diagnosis</div>
+          <div style={{fontSize:15,fontWeight:600}}>{p.diagnosisName||"Not specified"}</div>
+        </div>
+        <div className="note-block">
+          <div className="note-title">Medicines</div>
+          {meds.length ? (
+            <div className="tablewrap"><table>
+              <thead><tr><th style={{width:24}}>#</th><th>Medicine</th><th>Dose</th><th>When / how often</th><th>Duration</th></tr></thead>
+              <tbody>{meds.map((m,i)=>(
+                <tr key={i}><td>{i+1}.</td><td style={{fontWeight:600}}>{m.name}</td><td>{m.dose||"—"}</td><td>{m.freq||"—"}</td><td>{m.duration||"—"}</td></tr>
+              ))}</tbody>
+            </table></div>
+          ) : <div style={{fontSize:13}}>None prescribed</div>}
+        </div>
+        <div className="note-block">
+          <div className="note-title">Tests to be taken</div>
+          {tst.length ? <ol>{tst.map((t,i)=><li key={i}>{t.text}</li>)}</ol> : <div style={{fontSize:13}}>None ordered</div>}
+        </div>
+        <div className="note-block">
+          <div className="note-title">Exercise plan</div>
+          {exr.length ? <ol>{exr.map((e,i)=><li key={i}>{e.text}</li>)}</ol> : <div style={{fontSize:13}}>None advised</div>}
+        </div>
+        <div className="note-block">
+          <div className="note-title">Meal plan</div>
+          {mel.length ? <ol>{mel.map((m,i)=><li key={i}>{m.text}</li>)}</ol> : <div style={{fontSize:13}}>None advised</div>}
+        </div>
+        <details className="note-block no-print">
+          <summary className="note-title" style={{cursor:"pointer"}}>Raw transcript on file</summary>
+          <pre className="raw">{p.transcript}</pre>
+        </details>
+        <div className="sign-area">
+          <div className="hint" style={{maxWidth:"45%"}}>Valid only with the doctor's signature below.</div>
+          <div className="sign-box">
+            <div className="sign-line">{p.signed && <span className="sign-name">{p.doctorName}</span>}</div>
+            <div className="sign-cap">
+              {p.doctorName||"Doctor"}{p.doctorReg?" · Reg. "+p.doctorReg:""}<br/>{p.signed?"Signed":"Signature"}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="row-between no-print"><button className="btn btn-ghost" onClick={p.onBack}><IcLeft size={14}/> Back to plan</button></div>
+    </div>
+  );
+}
+
+function BarList({entries,color}){
+  if(!entries.length) return <div className="hint">No data yet.</div>;
+  const max=entries[0][1];
+  return entries.map(([name,count])=>(
+    <div key={name} style={{marginBottom:9}}>
+      <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,marginBottom:3}}>
+        <span>{name}</span><span className="hint">{count}</span>
+      </div>
+      <div className="meter"><span style={{width:((count/max)*100)+"%",background:color}}/></div>
+    </div>
+  ));
+}
+
+function HistoryView({notes,onClear}){
+  const stats = useMemo(()=>{
+    const byName={}; notes.forEach(n=>{ if(n.diagnosis) byName[n.diagnosis]=(byName[n.diagnosis]||0)+1; });
+    return {
+      diagnoses: topEntries(byName),
+      medicines: topEntries(planItemFrequency(notes,"medicines")),
+      tests: topEntries(planItemFrequency(notes,"tests")),
+      agreement: agentAgreementRate(notes),
+    };
+  },[notes]);
+  return (
+    <div style={{padding:"32px 0"}}>
+      <h2>History and trend counts</h2>
+      <p className="lede">Every signed note is counted here, and those counts feed back into the ranking on future consultations — nothing more than tallying which entries you've chosen before, so you can always see exactly why something moved up the list.
+        {stats.agreement && <> You accepted the database's top-ranked match in {stats.agreement.agreed} of {stats.agreement.total} consultations.</>}
+      </p>
+      <div className="grid3">
+        <div className="card"><div className="card-head"><IcTrend color="var(--green)"/> Most diagnosed</div><BarList entries={stats.diagnoses} color="var(--green)"/></div>
+        <div className="card"><div className="card-head"><IcPill color="var(--amber)"/> Most prescribed</div><BarList entries={stats.medicines} color="var(--amber)"/></div>
+        <div className="card"><div className="card-head"><IcFlask color="var(--olive)"/> Most ordered tests</div><BarList entries={stats.tests} color="var(--olive)"/></div>
+      </div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",margin:"22px 0 10px"}}>
+        <div style={{fontSize:13,fontWeight:600}}>Signed notes ({notes.length})</div>
+        {notes.length>0 && <button className="btn-link" onClick={onClear}><IcTrash size={12}/> Clear all stored notes</button>}
+      </div>
+      {!notes.length && <div className="card"><div className="hint">Nothing signed yet.</div></div>}
+      {notes.map(n=>(
+        <div className="card" key={n.id} style={{padding:"14px 18px"}}>
+          <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
+            <div>
+              <div style={{fontSize:13.5,fontWeight:600}}>{n.patientName} <span style={{fontWeight:400,color:"var(--ink-faint)"}}>— {n.diagnosis}</span></div>
+              <div className="hint">{new Date(n.date).toLocaleString()} · signed by {n.doctorName}</div>
+            </div>
+            <div className="hint" style={{textAlign:"right"}}>
+              {(n.symptoms||[]).length} symptoms · {(n.medicines||[]).length} medicines · {(n.tests||[]).length} tests
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function App(){
+  const [view,setView]=useState("consult");
+  const [step,setStep]=useState(1);
+  const [notes,setNotes]=useState([]);
+  const [doctorName,setDoctorName]=useState("Dr. A. Rao");
+  const [doctorReg,setDoctorReg]=useState("");
+  const [patientName,setPatientName]=useState("");
+  const [patientAge,setPatientAge]=useState("");
+  const [patientSex,setPatientSex]=useState("");
+  const [transcript,setTranscript]=useState("");
+  const [analysis,setAnalysis]=useState(null);
+  const [accepted,setAccepted]=useState([]);
+  const [extraSymptoms,setExtraSymptoms]=useState([]);
+  const [candidates,setCandidates]=useState([]);
+  const [diagnosis,setDiagnosis]=useState(null);
+  const [medicines,setMedicines]=useState([]);
+  const [tests,setTests]=useState([]);
+  const [exercise,setExercise]=useState([]);
+  const [meal,setMeal]=useState([]);
+  const [signed,setSigned]=useState(false);
+
+  useEffect(()=>{ setNotes(loadNotes()); },[]);
+
+  const labelOf = id => { const e=extraSymptoms.find(s=>s.id===id); return e?e.label:labelFor(id); };
+  const symptomLabels = useMemo(()=>accepted.map(labelOf),[accepted,extraSymptoms]);
+  const knownSymptomIds = useMemo(()=>accepted.filter(id=>!id.startsWith("custom_")),[accepted]);
+
+  const runAnalysis = () => {
+    const r = matchSymptoms(transcript);
+    setAnalysis(r);
+    setAccepted(r.matches.filter(m=>m.confidence>=AUTO_ACCEPT_THRESHOLD).map(m=>m.id));
+    setStep(2);
+  };
+  const goToDiagnosis = () => { setCandidates(correlateDiagnoses(knownSymptomIds, notes)); setStep(3); };
+  const applyPlan = (id,name) => {
+    const plan = buildPlan(id, knownSymptomIds, notes);
+    setDiagnosis({id,name}); setMedicines(plan.medicines); setTests(plan.tests);
+    setExercise(plan.exercise); setMeal(plan.meal); setStep(4);
+  };
+  const signAndSave = () => {
+    const note = {
+      id:Date.now(), date:new Date().toISOString(),
+      doctorName, doctorReg, patientName, patientAge, patientSex, transcript,
+      symptomIds:accepted, symptoms:symptomLabels,
+      diagnosisId: diagnosis?diagnosis.id:null, diagnosis: diagnosis?diagnosis.name:"Not specified",
+      topSuggestionId: candidates[0]?candidates[0].id:null,
+      medicines: medicines.filter(m=>m.include&&m.name.trim()),
+      tests: tests.filter(t=>t.include&&t.text.trim()),
+      exercise: exercise.filter(e=>e.include&&e.text.trim()),
+      meal: meal.filter(m=>m.include&&m.text.trim()),
+      signed:true,
+    };
+    setNotes(saveNote(note)); setSigned(true);
+  };
+  const reset = () => {
+    setStep(1); setPatientName(""); setPatientAge(""); setPatientSex("");
+    setTranscript(""); setAnalysis(null); setAccepted([]);
+    setExtraSymptoms([]); setCandidates([]); setDiagnosis(null);
+    setMedicines([]); setTests([]); setExercise([]); setMeal([]);
+    setSigned(false); setView("consult");
+  };
+
+  return (
+    <>
+      <header className="topbar no-print">
+        <div className="shell topbar-inner">
+          <div className="brand">
+            <img className="brand-logo" src={LOGO_SRC} alt="CareBridge logo" width="40" height="40"/>
+            <div>
+              <div className="brand-name">CareBridge</div>
+              <div className="brand-sub">Decision support. The doctor decides.</div>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8}}>
+            <button className={"nav-btn"+(view==="consult"?" active":"")} onClick={()=>setView("consult")}>Consultation</button>
+            <button className={"nav-btn"+(view==="history"?" active":"")} onClick={()=>setView("history")}><IcHistory size={14}/> History</button>
+          </div>
+        </div>
+      </header>
+      <main className="shell">
+        {view==="history" ? <HistoryView notes={notes} onClear={()=>setNotes(clearNotes())}/> : (
+          <div className="work">
+            <Stepper current={step}/>
+            <div className="main">
+              {step===1 && <TranscriptStep {...{doctorName,setDoctorName,doctorReg,setDoctorReg,patientName,setPatientName,patientAge,setPatientAge,patientSex,setPatientSex,transcript,setTranscript}} onNext={runAnalysis}/>}
+              {step===2 && <SymptomsStep analysis={analysis} accepted={accepted} setAccepted={setAccepted} extraSymptoms={extraSymptoms} setExtraSymptoms={setExtraSymptoms} onBack={()=>setStep(1)} onNext={goToDiagnosis}/>}
+              {step===3 && <DiagnosisStep candidates={candidates} symptomLabels={symptomLabels} onPick={c=>applyPlan(c.id,c.name)} onPickCustom={name=>applyPlan("custom_"+Date.now(),name)} onBack={()=>setStep(2)}/>}
+              {step===4 && <PlanStep diagnosisName={diagnosis?diagnosis.name:""} medicines={medicines} setMedicines={setMedicines} tests={tests} setTests={setTests} exercise={exercise} setExercise={setExercise} meal={meal} setMeal={setMeal} onBack={()=>setStep(3)} onNext={()=>setStep(5)}/>}
+              {step===5 && <NoteStep doctorName={doctorName} doctorReg={doctorReg} patientName={patientName} patientAge={patientAge} patientSex={patientSex} transcript={transcript} symptomLabels={symptomLabels} diagnosisName={diagnosis?diagnosis.name:""} medicines={medicines} tests={tests} exercise={exercise} meal={meal} signed={signed} onSign={signAndSave} onBack={()=>setStep(4)} onNew={reset}/>}
+            </div>
+          </div>
+        )}
+      </main>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

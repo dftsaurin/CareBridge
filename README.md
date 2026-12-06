@@ -13,9 +13,10 @@ A doctor-facing consultation assistant built to reduce clinician burnout. CareBr
 - Nothing counts until the doctor reviews and selects it. Every suggestion needs the doctor's consent.
 - The final note is printable and signed by the doctor.
 
-## No AI generation
+## No AI generation yet
 
 CareBridge uses no generative AI and no trained or predictive models. It only correlates transcript symptoms to the two databases using plain, readable rules.
+Maybe later I could add generative, analytical and predictive AI for a more autonomous workflow and better, all-round results compared to a hard coded database.
 
 ## Run locally
 
